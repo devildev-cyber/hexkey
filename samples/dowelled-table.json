@@ -1,0 +1,162 @@
+{
+  "format": "hexkey-design/1",
+  "name": "Dowelled table",
+  "description": "A classic frame of legs and aprons. It cannot be built one part at a time: the dowels point in two directions.",
+  "units": "0.1 mm",
+  "parameters": [
+    {"id": "width", "label": "Width", "value": 12000, "min": 6000, "max": 20000, "step": 10},
+    {"id": "depth", "label": "Depth", "value": 7000, "min": 5000, "max": 10000, "step": 10},
+    {"id": "height", "label": "Height", "value": 7400, "min": 4000, "max": 9000, "step": 10}
+  ],
+  "sizes": [
+    {"id": "leg", "value": 400},
+    {"id": "top", "value": 220},
+    {"id": "apron", "value": 800},
+    {"id": "leg_height", "value": "height - top"},
+    {"id": "apron_at", "value": "leg_height - apron"}
+  ],
+  "panels": [
+    {
+      "id": "front-left-leg",
+      "name": "Leg, front left",
+      "at": [0, 0, 0],
+      "size": ["leg", "leg", "leg_height"]
+    },
+    {
+      "id": "front-right-leg",
+      "name": "Leg, front right",
+      "at": ["width - leg", 0, 0],
+      "size": ["leg", "leg", "leg_height"]
+    },
+    {
+      "id": "back-left-leg",
+      "name": "Leg, back left",
+      "at": [0, "depth - leg", 0],
+      "size": ["leg", "leg", "leg_height"]
+    },
+    {
+      "id": "back-right-leg",
+      "name": "Leg, back right",
+      "at": ["width - leg", "depth - leg", 0],
+      "size": ["leg", "leg", "leg_height"]
+    },
+    {
+      "id": "front-apron",
+      "name": "Apron, front",
+      "at": ["leg", 100, "apron_at"],
+      "size": ["width - 2 * leg", 200, "apron"]
+    },
+    {
+      "id": "back-apron",
+      "name": "Apron, back",
+      "at": ["leg", "depth - 300", "apron_at"],
+      "size": ["width - 2 * leg", 200, "apron"]
+    },
+    {
+      "id": "left-apron",
+      "name": "Apron, left",
+      "at": [100, "leg", "apron_at"],
+      "size": [200, "depth - 2 * leg", "apron"]
+    },
+    {
+      "id": "right-apron",
+      "name": "Apron, right",
+      "at": ["width - 300", "leg", "apron_at"],
+      "size": [200, "depth - 2 * leg", "apron"]
+    },
+    {
+      "id": "top",
+      "name": "Table top",
+      "at": ["0 - 300", "0 - 300", "leg_height"],
+      "size": ["width + 600", "depth + 600", "top"]
+    }
+  ],
+  "hardware": [
+    {
+      "id": "front-apron-left-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["front-left-leg", "front-apron"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [["leg", 200, "apron_at + 250"], ["leg", 200, "apron_at + 650"]]
+    },
+    {
+      "id": "front-apron-right-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["front-right-leg", "front-apron"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [["width - leg", 200, "apron_at + 250"], ["width - leg", 200, "apron_at + 650"]]
+    },
+    {
+      "id": "back-apron-left-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["back-left-leg", "back-apron"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [["leg", "depth - 200", "apron_at + 250"], ["leg", "depth - 200", "apron_at + 650"]]
+    },
+    {
+      "id": "back-apron-right-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["back-right-leg", "back-apron"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [
+        ["width - leg", "depth - 200", "apron_at + 250"],
+        ["width - leg", "depth - 200", "apron_at + 650"]
+      ]
+    },
+    {
+      "id": "left-apron-front-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["front-left-leg", "left-apron"],
+      "along": "y",
+      "diameter": 80,
+      "length": 300,
+      "at": [[200, "leg", "apron_at + 150"], [200, "leg", "apron_at + 550"]]
+    },
+    {
+      "id": "left-apron-back-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["back-left-leg", "left-apron"],
+      "along": "y",
+      "diameter": 80,
+      "length": 300,
+      "at": [[200, "depth - leg", "apron_at + 150"], [200, "depth - leg", "apron_at + 550"]]
+    },
+    {
+      "id": "right-apron-front-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["front-right-leg", "right-apron"],
+      "along": "y",
+      "diameter": 80,
+      "length": 300,
+      "at": [["width - 200", "leg", "apron_at + 150"], ["width - 200", "leg", "apron_at + 550"]]
+    },
+    {
+      "id": "right-apron-back-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["back-right-leg", "right-apron"],
+      "along": "y",
+      "diameter": 80,
+      "length": 300,
+      "at": [
+        ["width - 200", "depth - leg", "apron_at + 150"],
+        ["width - 200", "depth - leg", "apron_at + 550"]
+      ]
+    }
+  ]
+}

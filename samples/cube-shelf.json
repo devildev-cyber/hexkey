@@ -1,0 +1,161 @@
+{
+  "format": "hexkey-design/1",
+  "name": "Cube shelf",
+  "description": "Four compartments. The two inner boards have slots and slide into each other.",
+  "units": "0.1 mm",
+  "parameters": [
+    {"id": "width", "label": "Width", "value": 7800, "min": 5000, "max": 10000, "step": 20},
+    {"id": "height", "label": "Height", "value": 7800, "min": 5000, "max": 10000, "step": 20},
+    {"id": "depth", "label": "Depth", "value": 3000, "min": 2400, "max": 4000, "step": 20}
+  ],
+  "sizes": [
+    {"id": "board", "value": 180},
+    {"id": "inner", "value": "width - 2 * board"},
+    {"id": "middle", "value": "width / 2 - 90"},
+    {"id": "level", "value": "height / 2 - 90"},
+    {"id": "half", "value": "depth / 2"}
+  ],
+  "panels": [
+    {
+      "id": "left-side",
+      "name": "Left side",
+      "at": [0, 0, 0],
+      "size": ["board", "depth", "height"]
+    },
+    {
+      "id": "right-side",
+      "name": "Right side",
+      "at": ["width - board", 0, 0],
+      "size": ["board", "depth", "height"]
+    },
+    {
+      "id": "bottom",
+      "name": "Bottom",
+      "at": ["board", 0, 0],
+      "size": ["inner", "depth", "board"]
+    },
+    {
+      "id": "top",
+      "name": "Top",
+      "at": ["board", 0, "height - board"],
+      "size": ["inner", "depth", "board"]
+    },
+    {
+      "id": "divider",
+      "name": "Upright divider",
+      "at": ["middle", 0, "board"],
+      "size": ["board", "depth", "height - 2 * board"],
+      "cuts": [{"at": ["middle", 0, "level"], "size": ["board", "half", "board"]}]
+    },
+    {
+      "id": "shelf",
+      "name": "Cross shelf",
+      "at": ["board", 0, "level"],
+      "size": ["inner", "depth", "board"],
+      "cuts": [{"at": ["middle", "half", "level"], "size": ["board", "half", "board"]}]
+    }
+  ],
+  "hardware": [
+    {
+      "id": "bottom-left-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "left-side",
+      "into": "bottom",
+      "from": "left",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [[0, 500, 90], [0, "depth - 500", 90]]
+    },
+    {
+      "id": "bottom-right-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "right-side",
+      "into": "bottom",
+      "from": "right",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [["width", 500, 90], ["width", "depth - 500", 90]]
+    },
+    {
+      "id": "shelf-left-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "left-side",
+      "into": "shelf",
+      "from": "left",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [[0, 500, "level + 90"], [0, "depth - 500", "level + 90"]]
+    },
+    {
+      "id": "shelf-right-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "right-side",
+      "into": "shelf",
+      "from": "right",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [["width", 500, "level + 90"], ["width", "depth - 500", "level + 90"]]
+    },
+    {
+      "id": "top-left-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "left-side",
+      "into": "top",
+      "from": "left",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [[0, 500, "height - 90"], [0, "depth - 500", "height - 90"]]
+    },
+    {
+      "id": "top-right-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "right-side",
+      "into": "top",
+      "from": "right",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [["width", 500, "height - 90"], ["width", "depth - 500", "height - 90"]]
+    },
+    {
+      "id": "divider-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["bottom", "divider"],
+      "along": "z",
+      "diameter": 80,
+      "length": 300,
+      "at": [["width / 2", 500, "board"], ["width / 2", "depth - 500", "board"]]
+    },
+    {
+      "id": "divider-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "top",
+      "into": "divider",
+      "from": "above",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [["width / 2", 500, "height"], ["width / 2", "depth - 500", "height"]]
+    }
+  ]
+}

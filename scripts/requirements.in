@@ -1,0 +1,4 @@
+clang-format==20.1.8
+pypdfium2==4.30.0
+pytest==8.4.2
+ruff==0.13.3

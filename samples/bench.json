@@ -1,0 +1,127 @@
+{
+  "format": "hexkey-design/1",
+  "name": "Hallway bench",
+  "description": "A seat, two sides, a shelf for shoes and a rail that stops the bench from swaying.",
+  "units": "0.1 mm",
+  "parameters": [
+    {"id": "width", "label": "Width", "value": 10000, "min": 6000, "max": 14000, "step": 10},
+    {"id": "depth", "label": "Depth", "value": 3600, "min": 3000, "max": 4500, "step": 20},
+    {"id": "height", "label": "Height", "value": 4500, "min": 3500, "max": 5500, "step": 10}
+  ],
+  "sizes": [
+    {"id": "board", "value": 180},
+    {"id": "overhang", "value": 200},
+    {"id": "inner_left", "value": "overhang + board"},
+    {"id": "inner", "value": "width - 2 * inner_left"},
+    {"id": "seat_at", "value": "height - board"},
+    {"id": "rail_height", "value": 900},
+    {"id": "rail_at", "value": "depth / 2 - 90"}
+  ],
+  "panels": [
+    {
+      "id": "left-side",
+      "name": "Left side",
+      "at": ["overhang", 200, 0],
+      "size": ["board", "depth - 400", "seat_at"]
+    },
+    {
+      "id": "right-side",
+      "name": "Right side",
+      "at": ["width - overhang - board", 200, 0],
+      "size": ["board", "depth - 400", "seat_at"]
+    },
+    {
+      "id": "shoe-shelf",
+      "name": "Shoe shelf",
+      "at": ["inner_left", 200, 800],
+      "size": ["inner", "depth - 400", "board"]
+    },
+    {
+      "id": "rail",
+      "name": "Rail",
+      "at": ["inner_left", "rail_at", "seat_at - rail_height"],
+      "size": ["inner", "board", "rail_height"]
+    },
+    {"id": "seat", "name": "Seat", "at": [0, 0, "seat_at"], "size": ["width", "depth", "board"]}
+  ],
+  "hardware": [
+    {
+      "id": "shelf-left-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "left-side",
+      "into": "shoe-shelf",
+      "from": "left",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [["overhang", 600, 890], ["overhang", "depth - 600", 890]]
+    },
+    {
+      "id": "shelf-right-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "right-side",
+      "into": "shoe-shelf",
+      "from": "right",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [["width - overhang", 600, 890], ["width - overhang", "depth - 600", 890]]
+    },
+    {
+      "id": "rail-left-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "left-side",
+      "into": "rail",
+      "from": "left",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [["overhang", "depth / 2", "seat_at - 200"], ["overhang", "depth / 2", "seat_at - 700"]]
+    },
+    {
+      "id": "rail-right-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "right-side",
+      "into": "rail",
+      "from": "right",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [
+        ["width - overhang", "depth / 2", "seat_at - 200"],
+        ["width - overhang", "depth / 2", "seat_at - 700"]
+      ]
+    },
+    {
+      "id": "seat-left-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["left-side", "seat"],
+      "along": "z",
+      "diameter": 80,
+      "length": 300,
+      "at": [["overhang + 90", 600, "seat_at"], ["overhang + 90", "depth - 600", "seat_at"]]
+    },
+    {
+      "id": "seat-right-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["right-side", "seat"],
+      "along": "z",
+      "diameter": 80,
+      "length": 300,
+      "at": [
+        ["width - overhang - 90", 600, "seat_at"],
+        ["width - overhang - 90", "depth - 600", "seat_at"]
+      ]
+    }
+  ]
+}

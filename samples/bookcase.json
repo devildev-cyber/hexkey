@@ -1,0 +1,227 @@
+{
+  "format": "hexkey-design/1",
+  "name": "Bookcase",
+  "description": "Five shelves held by dowels. The back panel slides into grooves before the top goes on.",
+  "units": "0.1 mm",
+  "parameters": [
+    {"id": "width", "label": "Width", "value": 8000, "min": 4000, "max": 12000, "step": 10},
+    {"id": "depth", "label": "Depth", "value": 2800, "min": 2000, "max": 4000, "step": 10},
+    {"id": "height", "label": "Height", "value": 18000, "min": 10000, "max": 22000, "step": 40}
+  ],
+  "sizes": [
+    {"id": "board", "value": 180},
+    {"id": "plinth", "value": 600},
+    {"id": "groove", "value": 80},
+    {"id": "inner", "value": "width - 2 * board"},
+    {"id": "back_at", "value": "depth - 140"},
+    {"id": "gap", "value": "(height - board - plinth) / 4"}
+  ],
+  "panels": [
+    {
+      "id": "left-side",
+      "name": "Left side",
+      "at": [0, 0, 0],
+      "size": ["board", "depth", "height - board"],
+      "cuts": [
+        {
+          "at": ["board - groove", "back_at", "plinth"],
+          "size": ["groove", 40, "height - board - plinth"]
+        }
+      ]
+    },
+    {
+      "id": "right-side",
+      "name": "Right side",
+      "at": ["width - board", 0, 0],
+      "size": ["board", "depth", "height - board"],
+      "cuts": [
+        {
+          "at": ["width - board", "back_at", "plinth"],
+          "size": ["groove", 40, "height - board - plinth"]
+        }
+      ]
+    },
+    {
+      "id": "plinth",
+      "name": "Plinth",
+      "at": ["board", 200, 0],
+      "size": ["inner", "board", "plinth"]
+    },
+    {
+      "id": "floor",
+      "name": "Bottom board",
+      "at": ["board", 0, "plinth"],
+      "size": ["inner", "back_at", "board"]
+    },
+    {
+      "id": "shelf-1",
+      "name": "Shelf 1",
+      "at": ["board", 0, "plinth + 1 * gap"],
+      "size": ["inner", "back_at", "board"]
+    },
+    {
+      "id": "shelf-2",
+      "name": "Shelf 2",
+      "at": ["board", 0, "plinth + 2 * gap"],
+      "size": ["inner", "back_at", "board"]
+    },
+    {
+      "id": "shelf-3",
+      "name": "Shelf 3",
+      "at": ["board", 0, "plinth + 3 * gap"],
+      "size": ["inner", "back_at", "board"]
+    },
+    {
+      "id": "back",
+      "name": "Back panel",
+      "at": ["board - groove", "back_at", "plinth"],
+      "size": ["inner + 2 * groove", 40, "height - board - plinth"]
+    },
+    {
+      "id": "top",
+      "name": "Top",
+      "at": [0, 0, "height - board"],
+      "size": ["width", "depth", "board"]
+    }
+  ],
+  "hardware": [
+    {
+      "id": "floor-left-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["left-side", "floor"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [["board", 400, "plinth + 90"], ["board", "depth - 600", "plinth + 90"]]
+    },
+    {
+      "id": "floor-right-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["right-side", "floor"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [["width - board", 400, "plinth + 90"], ["width - board", "depth - 600", "plinth + 90"]]
+    },
+    {
+      "id": "shelf-1-left-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["left-side", "shelf-1"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [
+        ["board", 400, "plinth + 1 * gap + 90"],
+        ["board", "depth - 600", "plinth + 1 * gap + 90"]
+      ]
+    },
+    {
+      "id": "shelf-1-right-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["right-side", "shelf-1"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [
+        ["width - board", 400, "plinth + 1 * gap + 90"],
+        ["width - board", "depth - 600", "plinth + 1 * gap + 90"]
+      ]
+    },
+    {
+      "id": "shelf-2-left-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["left-side", "shelf-2"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [
+        ["board", 400, "plinth + 2 * gap + 90"],
+        ["board", "depth - 600", "plinth + 2 * gap + 90"]
+      ]
+    },
+    {
+      "id": "shelf-2-right-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["right-side", "shelf-2"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [
+        ["width - board", 400, "plinth + 2 * gap + 90"],
+        ["width - board", "depth - 600", "plinth + 2 * gap + 90"]
+      ]
+    },
+    {
+      "id": "shelf-3-left-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["left-side", "shelf-3"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [
+        ["board", 400, "plinth + 3 * gap + 90"],
+        ["board", "depth - 600", "plinth + 3 * gap + 90"]
+      ]
+    },
+    {
+      "id": "shelf-3-right-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["right-side", "shelf-3"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [
+        ["width - board", 400, "plinth + 3 * gap + 90"],
+        ["width - board", "depth - 600", "plinth + 3 * gap + 90"]
+      ]
+    },
+    {
+      "id": "plinth-left-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["left-side", "plinth"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [["board", 290, 150], ["board", 290, "plinth - 150"]]
+    },
+    {
+      "id": "plinth-right-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["right-side", "plinth"],
+      "along": "x",
+      "diameter": 80,
+      "length": 300,
+      "at": [["width - board", 290, 150], ["width - board", 290, "plinth - 150"]]
+    },
+    {
+      "id": "top-left-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["left-side", "top"],
+      "along": "z",
+      "diameter": 80,
+      "length": 300,
+      "at": [[90, 400, "height - board"], [90, "depth - 600", "height - board"]]
+    },
+    {
+      "id": "top-right-dowels",
+      "type": "dowel",
+      "name": "Dowel 8 × 30 mm",
+      "joins": ["right-side", "top"],
+      "along": "z",
+      "diameter": 80,
+      "length": 300,
+      "at": [["width - 90", 400, "height - board"], ["width - 90", "depth - 600", "height - board"]]
+    }
+  ]
+}

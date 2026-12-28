@@ -1,0 +1,249 @@
+{
+  "format": "hexkey-design/1",
+  "name": "Storage box",
+  "description": "The floor sits in grooves on all four sides, so it must go in before the last wall. The feet are screwed on from below.",
+  "units": "0.1 mm",
+  "parameters": [
+    {"id": "width", "label": "Width", "value": 8000, "min": 5000, "max": 11000, "step": 10},
+    {"id": "depth", "label": "Depth", "value": 4500, "min": 3000, "max": 6000, "step": 10},
+    {"id": "height", "label": "Height", "value": 4500, "min": 3000, "max": 6000, "step": 10}
+  ],
+  "sizes": [
+    {"id": "wall", "value": 150},
+    {"id": "foot", "value": 600},
+    {"id": "foot_height", "value": 250},
+    {"id": "wall_height", "value": "height - foot_height"},
+    {"id": "floor_at", "value": "foot_height + 300"},
+    {"id": "floor", "value": 60},
+    {"id": "groove", "value": 70},
+    {"id": "lip", "value": "wall - groove"}
+  ],
+  "panels": [
+    {
+      "id": "front-wall",
+      "name": "Front",
+      "at": [0, 0, "foot_height"],
+      "size": ["width", "wall", "wall_height"],
+      "cuts": [{"at": ["lip", "lip", "floor_at"], "size": ["width - 2 * lip", "groove", "floor"]}]
+    },
+    {
+      "id": "back-wall",
+      "name": "Back",
+      "at": [0, "depth - wall", "foot_height"],
+      "size": ["width", "wall", "wall_height"],
+      "cuts": [
+        {
+          "at": ["lip", "depth - wall", "floor_at"],
+          "size": ["width - 2 * lip", "groove", "floor"]
+        }
+      ]
+    },
+    {
+      "id": "left-wall",
+      "name": "Left end",
+      "at": [0, "wall", "foot_height"],
+      "size": ["wall", "depth - 2 * wall", "wall_height"],
+      "cuts": [{"at": ["lip", "wall", "floor_at"], "size": ["groove", "depth - 2 * wall", "floor"]}]
+    },
+    {
+      "id": "right-wall",
+      "name": "Right end",
+      "at": ["width - wall", "wall", "foot_height"],
+      "size": ["wall", "depth - 2 * wall", "wall_height"],
+      "cuts": [
+        {
+          "at": ["width - wall", "wall", "floor_at"],
+          "size": ["groove", "depth - 2 * wall", "floor"]
+        }
+      ]
+    },
+    {
+      "id": "floor",
+      "name": "Floor",
+      "at": ["lip", "lip", "floor_at"],
+      "size": ["width - 2 * lip", "depth - 2 * lip", "floor"]
+    },
+    {
+      "id": "front-left-foot",
+      "name": "Foot, front left",
+      "at": [0, 0, 0],
+      "size": ["foot", "foot", "foot_height"]
+    },
+    {
+      "id": "front-right-foot",
+      "name": "Foot, front right",
+      "at": ["width - foot", 0, 0],
+      "size": ["foot", "foot", "foot_height"]
+    },
+    {
+      "id": "back-left-foot",
+      "name": "Foot, back left",
+      "at": [0, "depth - foot", 0],
+      "size": ["foot", "foot", "foot_height"]
+    },
+    {
+      "id": "back-right-foot",
+      "name": "Foot, back right",
+      "at": ["width - foot", "depth - foot", 0],
+      "size": ["foot", "foot", "foot_height"]
+    }
+  ],
+  "hardware": [
+    {
+      "id": "front-left-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "front-wall",
+      "into": "left-wall",
+      "from": "front",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [[75, 0, "foot_height + 700"], [75, 0, "height - 500"]]
+    },
+    {
+      "id": "front-right-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "front-wall",
+      "into": "right-wall",
+      "from": "front",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [["width - 75", 0, "foot_height + 700"], ["width - 75", 0, "height - 500"]]
+    },
+    {
+      "id": "back-left-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "back-wall",
+      "into": "left-wall",
+      "from": "back",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [[75, "depth", "foot_height + 700"], [75, "depth", "height - 500"]]
+    },
+    {
+      "id": "back-right-screws",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "back-wall",
+      "into": "right-wall",
+      "from": "back",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [["width - 75", "depth", "foot_height + 700"], ["width - 75", "depth", "height - 500"]]
+    },
+    {
+      "id": "front-left-foot-screw-a",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "front-left-foot",
+      "into": "front-wall",
+      "from": "below",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [[300, 75, 0]]
+    },
+    {
+      "id": "front-left-foot-screw-b",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "front-left-foot",
+      "into": "left-wall",
+      "from": "below",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [[75, 400, 0]]
+    },
+    {
+      "id": "front-right-foot-screw-a",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "front-right-foot",
+      "into": "front-wall",
+      "from": "below",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [["width - 300", 75, 0]]
+    },
+    {
+      "id": "front-right-foot-screw-b",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "front-right-foot",
+      "into": "right-wall",
+      "from": "below",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [["width - 75", 400, 0]]
+    },
+    {
+      "id": "back-left-foot-screw-a",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "back-left-foot",
+      "into": "back-wall",
+      "from": "below",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [[300, "depth - 75", 0]]
+    },
+    {
+      "id": "back-left-foot-screw-b",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "back-left-foot",
+      "into": "left-wall",
+      "from": "below",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [[75, "depth - 400", 0]]
+    },
+    {
+      "id": "back-right-foot-screw-a",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "back-right-foot",
+      "into": "back-wall",
+      "from": "below",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [["width - 300", "depth - 75", 0]]
+    },
+    {
+      "id": "back-right-foot-screw-b",
+      "type": "screw",
+      "name": "Screw 7 × 50 mm",
+      "through": "back-right-foot",
+      "into": "right-wall",
+      "from": "below",
+      "diameter": 60,
+      "length": 500,
+      "head_diameter": 100,
+      "head_height": 40,
+      "at": [["width - 75", "depth - 400", 0]]
+    }
+  ]
+}
