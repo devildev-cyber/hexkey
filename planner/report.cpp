@@ -22,9 +22,12 @@ Json pointToJson(const Point& p) {
 }
 
 std::string joinNames(const std::vector<std::string>& names) {
+  const bool hasComma = std::any_of(names.begin(), names.end(), [](const std::string& name) {
+    return name.find(',') != std::string::npos;
+  });
   std::string text;
   for (std::size_t i = 0; i < names.size(); ++i) {
-    if (i > 0) text += i + 1 == names.size() ? " and " : ", ";
+    if (i > 0) text += i + 1 == names.size() ? " and " : hasComma ? "; " : ", ";
     text += names[i];
   }
   return text;

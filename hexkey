@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Start Hexkey: ./hexkey serve, or ./hexkey manual DESIGN
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHONPATH="$root" exec "${PYTHON:-python3}" -m server "$@"
