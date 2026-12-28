@@ -1,14 +1,15 @@
 # Roadmap
 
-## Baseline: a small product that works
+## Baseline: a small product that works (done, version 0.1.0)
 
-**B0.** Panels, dowels and screws described in a JSON file, four sample pieces, exact collision checks.
+**B0.** Panels, dowels and screws described in a JSON file, five sample pieces, exact collision checks.
 **B1.** Planner for straight movements, and the separate checker.
 **B2.** Line drawings for each step, a parts list and PDF output.
 **B3.** Web app: change sizes, see the furniture in 3D, step through the manual.
-*Done when* someone can change a cabinet's width in the browser and print a correct new manual.
+*Done:* someone can change a cabinet's width in the browser and print a correct new manual. A browser test does
+exactly that.
 
-## Milestones
+## Milestones (not started)
 
 **M1. Real shapes.** (a) Angled and curved parts. (b) Exact collision tests that stay correct when parts touch.
 (c) Import from CAD programs through STL and 3MF.
