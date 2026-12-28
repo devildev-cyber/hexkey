@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pypdfium2
 import pytest
-from conftest import SAMPLES, run_core
+from conftest import ROOT, SAMPLES, run_core
 
 BUILDABLE = [path for path in SAMPLES if path.stem != "dowelled-table"]
 
@@ -31,6 +31,27 @@ def test_pdf_and_svg_show_the_same_manual(path: Path, make_plan, tmp_path):
         assert sorted(" ".join(in_svg).split()) == sorted(in_pdf)
         # The page is not blank: something dark was painted.
         assert min(bytes(page.render(scale=0.5).buffer)) < 100
+
+
+@pytest.mark.parametrize(
+    "path", [*BUILDABLE, ROOT / "tests/designs/cabinet.json"], ids=lambda path: path.stem
+)
+def test_the_cover_matches_the_design(path: Path, make_plan, tmp_path):
+    text = path.read_text("utf-8")
+    plan = make_plan(text)
+    plan_file = tmp_path / "plan.json"
+    plan_file.write_text(json.dumps(plan), "utf-8")
+    result = run_core("manual", text, "--plan", str(plan_file), "--svg", "yes")
+    cover, *_, last = (
+        [node.text for node in ElementTree.fromstring(svg).iter("{http://www.w3.org/2000/svg}text")]
+        for svg in json.loads(result.stdout)
+    )
+    assert cover[cover.index("steps") - 1] == str(len(plan["steps"]))
+    assert str(len(plan["steps"])) in last
+    kinds = {piece["type"] for piece in json.loads(text)["hardware"]}
+    tools = next(line for line in cover if line.startswith("You need"))
+    assert ("screwdriver" in tools) == ("screw" in kinds)
+    assert ("hammer" in tools) == ("dowel" in kinds)
 
 
 def test_a_plan_for_another_design_is_refused(make_plan, tmp_path):

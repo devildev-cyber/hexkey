@@ -420,28 +420,31 @@ class ManualWriter {
     rule(page, {kMargin, 676}, {page.width - kMargin, 676});
     std::size_t pieces = 0;
     bool screws = false;
+    bool dowels = false;
     for (const Hardware& piece : f_.hardware) {
       pieces += piece.at.size();
-      screws |= piece.kind == HardwareKind::Screw;
+      (piece.kind == HardwareKind::Screw ? screws : dowels) = true;
     }
-    const auto count = static_cast<std::size_t>(
-        std::count_if(plan_.steps.begin(), plan_.steps.end(),
-                      [](const Step& step) { return step.hasPanel || !step.screws.empty(); }));
     const std::array<std::array<std::string, 2>, 4> facts{
         {{size(), "width × depth × height"},
          {std::to_string(f_.panels.size()), "parts"},
          {std::to_string(pieces), "dowels and screws"},
-         {std::to_string(count), "steps"}}};
+         {std::to_string(plan_.steps.size()), "steps"}}};
     const std::array<double, 4> columns{0, 215, 300, 440};
     for (std::size_t i = 0; i < facts.size(); ++i) {
       hexkey::write(page, {kMargin + columns[i], 706}, facts[i][0], 15, true);
       hexkey::write(page, {kMargin + columns[i], 721}, facts[i][1], 9, false, kGrey);
     }
-    hexkey::write(page, {kMargin, 758},
-                  screws ? "You need a screwdriver that fits the screws, and a hammer for dowels "
-                           "that sit tight."
-                         : "You need a hammer for dowels that sit tight. No screws are used.",
-                  10);
+    const char* tools = "You need no tools.";
+    if (screws && dowels) {
+      tools =
+          "You need a screwdriver that fits the screws, and a hammer for dowels that sit tight.";
+    } else if (screws) {
+      tools = "You need a screwdriver that fits the screws.";
+    } else if (dowels) {
+      tools = "You need a hammer for dowels that sit tight. No screws are used.";
+    }
+    hexkey::write(page, {kMargin, 758}, tools, 10);
     hexkey::write(page, {kMargin, 774},
                   "Lay out all parts and count them before you start. Do not force a part: "
                   "every part slides in freely.",
