@@ -9,6 +9,7 @@
 #include <string_view>
 #include <vector>
 
+#include "drawing/manual.hpp"
 #include "geometry/design.hpp"
 #include "planner/planner.hpp"
 #include "planner/report.hpp"
@@ -30,6 +31,7 @@ commands:
   check   check the design and print nothing when it is good
   scene   write the parts as boxes and outlines (JSON)
   plan    find an assembly order (JSON)
+  manual  draw the manual for a plan as PDF, or as a JSON list of SVG pages
 
 DESIGN is a file, or - to read standard input.
 
@@ -37,6 +39,8 @@ options:
   --set NAME=VALUE     change a parameter, in tenths of a millimetre
   --max-states N       stop looking for a better order after N states
   --time-limit MS      stop looking for a better order after MS milliseconds
+  --plan FILE          manual: the plan to draw
+  --svg yes            manual: write SVG pages instead of a PDF
   --output FILE        write to FILE instead of standard output
 
 exit status: 0 good, 2 wrong usage, 3 design has problems, 4 impossible, 5 gave up
@@ -48,6 +52,8 @@ struct Options {
   std::vector<Setting> settings;
   Limits limits;
   std::string output;
+  std::string plan;
+  bool svg = false;
 };
 
 struct UsageError {
@@ -84,6 +90,11 @@ Options parseOptions(const std::vector<std::string>& arguments) {
       options.limits.states = parseNumber<std::size_t>(value, argument);
     } else if (argument == "--time-limit") {
       options.limits.time = std::chrono::milliseconds{parseNumber<int>(value, argument)};
+    } else if (argument == "--plan") {
+      options.plan = value;
+    } else if (argument == "--svg") {
+      if (value != "yes" && value != "no") throw UsageError{"--svg needs yes or no"};
+      options.svg = value == "yes";
     } else if (argument == "--output") {
       options.output = value;
     } else {
@@ -135,13 +146,27 @@ int exitCode(Outcome outcome) {
 }
 
 int run(const Options& options) {
-  if (options.command != "check" && options.command != "scene" && options.command != "plan") {
+  if (options.command != "check" && options.command != "scene" && options.command != "plan" &&
+      options.command != "manual") {
     throw UsageError{"unknown command " + options.command};
   }
   const Furniture furniture = loadDesign(readAll(options.design), options.settings);
   if (options.command == "check") return kFound;
   if (options.command == "scene") {
     writeAll(options.output, writeJson(sceneToJson(furniture)) + "\n");
+    return kFound;
+  }
+  if (options.command == "manual") {
+    if (options.plan.empty()) throw UsageError{"manual needs --plan FILE"};
+    const std::vector<Page> pages =
+        drawManual(furniture, planFromJson(furniture, parseJson(readAll(options.plan))));
+    if (!options.svg) {
+      writeAll(options.output, toPdf(pages, furniture.name));
+      return kFound;
+    }
+    Json::Array drawings;
+    for (const Page& page : pages) drawings.emplace_back(toSvg(page));
+    writeAll(options.output, writeJson(drawings) + "\n");
     return kFound;
   }
   const Plan plan = planAssembly(furniture, options.limits);
@@ -161,6 +186,12 @@ int main(int argc, char** argv) {
     return run(parseOptions(arguments));
   } catch (const UsageError& error) {
     std::cerr << "hexkey-core: " << error.message << "\n";
+    return kUsage;
+  } catch (const PlanError& error) {
+    std::cerr << "hexkey-core: " << error.message << "\n";
+    return kUsage;
+  } catch (const JsonError& error) {
+    std::cerr << "hexkey-core: line " << error.line << " of the plan: " << error.message << "\n";
     return kUsage;
   } catch (const DesignError& error) {
     for (const Problem& problem : error.problems) {

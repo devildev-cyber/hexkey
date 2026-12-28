@@ -1,5 +1,6 @@
 #include "planner/report.hpp"
 
+#include <algorithm>
 #include <utility>
 
 namespace hexkey {
@@ -85,6 +86,71 @@ Json planToJson(const Furniture& furniture, const Plan& plan) {
                       {"steps", steps},
                       {"locked", locked},
                       {"obstacles", obstacles}};
+}
+
+Plan planFromJson(const Furniture& furniture, const Json& json) {
+  const auto need = [](const Json& object, std::string_view key) -> const Json& {
+    const Json* found = object.find(key);
+    if (found == nullptr) throw PlanError{"the plan has no \"" + std::string(key) + "\""};
+    return *found;
+  };
+  const auto flag = [&](const Json& object, std::string_view key) {
+    const bool* value = std::get_if<bool>(&need(object, key).value);
+    if (value == nullptr) {
+      throw PlanError{"\"" + std::string(key) + "\" in the plan must be true or false"};
+    }
+    return *value;
+  };
+  const auto items = [&](const Json& object, std::string_view key) -> const Json::Array& {
+    const Json::Array* list = need(object, key).array();
+    if (list == nullptr) throw PlanError{"\"" + std::string(key) + "\" in the plan is not a list"};
+    return *list;
+  };
+  const auto index = [](const auto& all, const Json& id) {
+    for (std::size_t i = 0; id.string() != nullptr && i < all.size(); ++i) {
+      if (all[i].id == *id.string()) return i;
+    }
+    throw PlanError{"the plan names a part that this design does not have"};
+  };
+  for (const Parameter& parameter : furniture.parameters) {
+    const std::int64_t* value = need(need(json, "parameters"), parameter.id).integer();
+    if (value == nullptr || *value != parameter.value) {
+      throw PlanError{"the plan was made for another " + parameter.label};
+    }
+  }
+  const std::string* outcome = need(json, "outcome").string();
+  if (outcome == nullptr || *outcome != "found") throw PlanError{"the plan contains no order"};
+  Plan plan;
+  plan.outcome = Outcome::Found;
+  plan.provenBest = flag(json, "proven_best");
+  for (const Json& entry : items(json, "steps")) {
+    Step step;
+    step.turn = flag(entry, "turn");
+    step.upsideDown = flag(entry, "upside_down");
+    step.isLoose = flag(entry, "loose");
+    for (const Json& id : items(entry, "dowels")) {
+      step.dowels.push_back(index(furniture.hardware, id));
+    }
+    for (const Json& id : items(entry, "screws")) {
+      step.screws.push_back(index(furniture.hardware, id));
+    }
+    const Json& panel = need(entry, "panel");
+    if (panel.string() != nullptr) {
+      step.hasPanel = true;
+      step.isFirst = plan.steps.empty();
+      step.panel = index(furniture.panels, panel);
+      if (!step.isFirst) {
+        const std::string* from = need(entry, "from").string();
+        const auto side = std::find_if(kSides.begin(), kSides.end(), [&](Side s) {
+          return from != nullptr && *from == nameOf(s);
+        });
+        if (side == kSides.end()) throw PlanError{"the plan names an unknown side"};
+        step.from = *side;
+      }
+    }
+    plan.steps.push_back(std::move(step));
+  }
+  return plan;
 }
 
 Json sceneToJson(const Furniture& furniture) {

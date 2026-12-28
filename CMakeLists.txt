@@ -21,6 +21,9 @@ if(HEXKEY_SANITIZE)
 endif()
 
 add_library(hexkey_core STATIC
+  drawing/manual.cpp
+  drawing/page.cpp
+  drawing/scene.cpp
   geometry/box.cpp
   geometry/design.cpp
   geometry/expression.cpp
@@ -34,6 +37,7 @@ target_link_libraries(hexkey-core PRIVATE hexkey_core)
 
 add_executable(hexkey-tests
   tests/cpp/design_test.cpp
+  tests/cpp/drawing_test.cpp
   tests/cpp/geometry_test.cpp
   tests/cpp/main.cpp
   tests/cpp/planner_test.cpp
