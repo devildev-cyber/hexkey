@@ -478,12 +478,13 @@ class ManualWriter {
       drawScene(scene, Camera::from(turn, kViewHeight, false),
                 {{x + 8, y + 8}, width - 24, 82, 0.05}, {}, *page);
       drawTag({x + 9, y + 108}, kind.letter, *page);
-      hexkey::write(*page, {x + 24, y + 112}, std::to_string(kind.panels.size()) + " ×", 11, true);
+      const std::string count = std::to_string(kind.panels.size()) + " ×";
+      hexkey::write(*page, {x + 24, y + 112}, count, 11, true);
       const Box box = bounds(f_.panels[example].body);
       std::array<Unit, 3> sides{box.hi[0] - box.lo[0], box.hi[1] - box.lo[1],
                                 box.hi[2] - box.lo[2]};
       std::sort(sides.begin(), sides.end(), std::greater<>());
-      hexkey::write(*page, {x + 48, y + 112},
+      hexkey::write(*page, {x + 32 + textWidth(count, 11, true), y + 112},
                     millimetres(sides[0]) + " × " + millimetres(sides[1]) + " × " +
                         millimetres(sides[2]) + " mm",
                     9, false, kGrey);
@@ -494,7 +495,13 @@ class ManualWriter {
       std::vector<std::string> lines = wrapText(names, 9, false, width - 12);
       if (lines.size() > 2) {
         lines.resize(2);
-        lines[1] = wrapText(lines[1] + " and others", 9, false, 1000)[0];
+        const std::string others = " and others";
+        while (textWidth(lines[1] + others, 9, false) > width - 12) {
+          const std::size_t space = lines[1].find_last_of(' ');
+          if (space == std::string::npos) break;
+          lines[1].resize(space);
+        }
+        lines[1] += others;
       }
       for (std::size_t k = 0; k < lines.size(); ++k) {
         hexkey::write(*page, {x, y + 129 + 11 * static_cast<double>(k)}, lines[k], 9);

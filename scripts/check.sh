@@ -18,6 +18,7 @@ esac
 [[ -x "$python" ]] || { echo "Run scripts/install-tools.sh first." >&2; exit 2; }
 need_node
 
+export NO_COLOR=1
 logs="$(mktemp -d)"
 server_pid=""
 cleanup() {
@@ -83,7 +84,7 @@ finish() {
   for name in "$@"; do
     if wait "${pids[$name]}"; then
       echo "ok      $name ($(cat "$logs/$name.time") s)"
-      grep -hE '(tests passed|Tests  |^ *[0-9]+ passed|possible,)' "$logs/$name" | sed 's/^ */        /' || true
+      grep -hE '(tests passed|Tests  |^ *[0-9]+ passed|[0-9] possible,)' "$logs/$name" | sed 's/^ */        /' || true
     else
       echo "FAILED  $name"
       cat "$logs/$name"

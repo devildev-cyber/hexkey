@@ -25,6 +25,8 @@ Known limits:
 - Parts are added **one at a time in straight lines** along the six main directions. No tilting, no movements
   with a bend in them, and no groups that are built separately and joined later. A design that needs one of these
   is reported as impossible *for single parts in straight lines*.
+- For large designs the order works but is often not shown to be the best one, and Hexkey says so. In a test with a
+  shelf wall of 27 boards the search for a better order stopped at its limit after 3 seconds.
 - Boards, cuts and tongues are rectangular and at right angles. At most 40 boards, and 62 boards and hardware
   groups together.
 - Dowels, screws and their holes are treated as square, as wide as the real diameter.

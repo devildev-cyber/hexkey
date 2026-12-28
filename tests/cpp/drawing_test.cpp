@@ -99,8 +99,11 @@ void checkLayout(const Page& page) {
       const double left = text.at.x - width * static_cast<double>(text.align) / 2;
       const TextBox box{left, text.at.y - text.size * 0.7, left + width, text.at.y, text.text};
       CHECK(onPage({box.left, box.top}) && onPage({box.right, box.bottom}));
+      if (box.left < 41 || box.right > page.width - 41) {
+        throw test::Failure{page.description + "\n  \"" + box.text + "\" is in the margin"};
+      }
       for (const TextBox& other : texts) {
-        const bool apart = box.right <= other.left || other.right <= box.left ||
+        const bool apart = box.right + 3 <= other.left || other.right + 3 <= box.left ||
                            box.bottom <= other.top || other.bottom <= box.top;
         if (!apart) {
           throw test::Failure{page.description + "\n  \"" + box.text + "\" covers \"" + other.text +
@@ -311,6 +314,27 @@ TEST("long and unusual names do not break a page") {
   const std::string svg = toSvg(pages.front());
   CHECK(svg.find("<för>") == std::string::npos);
   CHECK(svg.find("&lt;för&gt;") != std::string::npos);
+}
+
+TEST("many equal parts fit into the parts list") {
+  std::string panels = R"({"id":"side","name":"Side","at":[0,0,0],"size":[180,3000,12000]})";
+  for (int i = 0; i < 24; ++i) {
+    panels += R"(,{"id":"shelf-)" + std::to_string(i) + R"(","name":"Adjustable shelf )" +
+              std::to_string(i) + R"(","at":[180,0,)" + std::to_string(i * 480) +
+              R"(],"size":[11955,3005,180]})";
+  }
+  const Furniture furniture =
+      loadDesign(R"({"format":"hexkey-design/1","name":"Rack","description":"","units":"0.1 mm",)"
+                 R"("parameters":[],"sizes":[],"hardware":[],"panels":[)" +
+                     panels + "]}",
+                 {});
+  Limits limits;
+  limits.states = 1000;
+  const std::vector<Page> pages = drawManual(furniture, planAssembly(furniture, limits));
+  for (const Page& page : pages) checkLayout(page);
+  const std::string svg = toSvg(pages[1]);
+  CHECK(svg.find("24 ×") != std::string::npos);
+  CHECK(svg.find("and others") != std::string::npos);
 }
 
 TEST("texts are wrapped to the width and whole characters are cut") {
